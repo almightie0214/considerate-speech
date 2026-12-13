@@ -1,6 +1,6 @@
 # 배려하는 말투 (considerate-speech)
 
-코드 작성을 돕는 도구인 Claude Code와 Codex에서 쓰는 지시문 묶음입니다. 모델이 답변과 진행 보고, 설계 설명, 코드 변경 검토 요청, 문서를 쓸 때 다음 한 가지를 기준으로 삼습니다.
+코드 작성을 돕는 AI 도구인 Claude Code, Codex, Antigravity(명령 이름 `agy`)에서 함께 쓰는 플러그인입니다. 모델이 답변과 진행 보고, 설계 설명, 코드 변경 검토 요청, 문서를 쓸 때 다음 한 가지를 기준으로 삼습니다.
 
 **앞 대화와 코드, 도구 출력을 보지 못한 사람이 이 글만 읽고 무엇이, 왜, 어떻게 되는지 알 수 있어야 합니다.**
 
@@ -18,27 +18,56 @@
 
 스킬은 이 기준에 따라 글에 필요한 맥락을 밝히고, 사용자가 정한 언어로 말의 뜻과 대상을 분명히 설명하며, 제목과 내용을 맞추도록 안내합니다.
 
-## 스킬 설치와 사용
+## 구성
 
-스킬은 모델이 필요할 때 불러오는 자세한 규칙입니다. 저장소의 `skills/considerate-speech` 폴더를 하위 파일까지 통째로 복사해 사용하는 도구의 아래 경로에 넣으세요. 경로 맨 앞의 `~`는 사용자 홈 폴더입니다. 대상 폴더가 없으면 먼저 만드세요.
+플러그인에는 두 가지가 들어 있습니다. 내용은 세 도구가 똑같이 쓰고, 도구마다 다른 것은 설치 정보 파일뿐입니다.
 
-- Claude Code: `~/.claude/skills/`
-- Codex: `~/.codex/skills/`
+- 스킬(`skills/considerate-speech/`): 모델이 필요하다고 판단할 때 불러오는 자세한 규칙입니다.
+- 상시 규칙(`rules/AGENTS.md`): 모델이 늘 읽는 짧은 규칙입니다. 도구 호출 사이의 진행 보고처럼 모델이 스킬을 불러오지 않을 때 필요한 핵심만 담습니다.
 
-복사한 `considerate-speech` 폴더 바로 아래에 `SKILL.md`가 있어야 합니다. 이 파일의 머리말에는 스킬 이름(`name`)과 언제 쓰는지 알려 주는 설명(`description`)이 있습니다. 모델은 이 설명을 보고 스킬을 불러올지 판단합니다. 직접 사용을 요청하려면 스킬 이름 `considerate-speech`를 알려 주세요.
+## 설치
 
-Claude 앱(데스크톱 앱이나 claude.ai)은 위 폴더를 읽지 않습니다. 앱에서 쓰려면 `skills/considerate-speech` 폴더를 압축 파일로 묶어 앱의 설정 → 기능(Capabilities) → 스킬에서 올리세요. 압축 파일을 풀었을 때 `considerate-speech/SKILL.md`가 나와야 합니다.
+### Claude Code
 
-## 상시 규칙 추가
+```
+claude plugin install considerate-speech --marketplace almightie0214/considerate-speech
+```
 
-상시 규칙은 모델이 늘 읽는 짧은 규칙입니다. 도구 호출 사이의 진행 보고처럼 모델이 스킬을 불러오지 않을 때 필요한 핵심만 담습니다.
+### Codex
 
-한국어 상시 규칙을 추가하려면 `always-on/ko.md`의 내용 전체를 복사해 사용하는 도구의 전역 지시문 파일 끝에 붙여 넣으세요. 기존 내용과는 빈 줄로 구분하고, 파일이 없으면 새로 만드세요.
+```
+codex plugin marketplace add almightie0214/considerate-speech
+codex plugin add considerate-speech@considerate-speech
+```
+
+### Antigravity
+
+```
+agy plugin install https://github.com/almightie0214/considerate-speech
+```
+
+설치한 뒤 새 대화를 시작해야 적용됩니다.
+
+### 상시 규칙 넣기 (Claude Code, Codex)
+
+Antigravity는 플러그인을 설치하면 상시 규칙도 늘 적용됩니다. Claude Code와 Codex의 플러그인은 늘 적용되는 규칙을 담을 수 없어서, 상시 규칙을 직접 넣어야 합니다. `rules/AGENTS.md`의 내용 전체를 복사해 도구의 전역 지시문 파일 끝에 붙여 넣으세요. 기존 내용과는 빈 줄로 구분하고, 파일이 없으면 새로 만드세요. 경로 맨 앞의 `~`는 사용자 홈 폴더입니다.
 
 - Claude Code: `~/.claude/CLAUDE.md`
 - Codex: `~/.codex/AGENTS.md`
 
-스킬과 상시 규칙은 지시문일 뿐입니다. 모델이 항상 지킨다고 보장할 수 없으며 답변을 자동으로 검사하거나 고쳐 쓰지 않습니다.
+플러그인을 갱신해도 붙여 넣은 상시 규칙은 바뀌지 않습니다. 상시 규칙이 바뀌었으면 다시 붙여 넣으세요.
+
+### Claude 앱 (데스크톱 앱, claude.ai)
+
+Claude 앱은 플러그인을 쓰지 않습니다. `skills/considerate-speech` 폴더를 압축 파일로 묶어 앱의 설정 → 기능(Capabilities) → 스킬에서 올리세요. 압축 파일을 풀었을 때 `considerate-speech/SKILL.md`가 나와야 합니다.
+
+### 플러그인 없이 쓰기
+
+`skills/considerate-speech` 폴더를 도구의 스킬 폴더(Claude Code는 `~/.claude/skills/`, Codex는 `~/.codex/skills/`)에 통째로 복사해도 됩니다. 이때는 저장소가 바뀌어도 직접 다시 복사해야 합니다.
+
+### 알아 둘 점
+
+스킬과 상시 규칙은 지시문일 뿐입니다. 모델이 항상 지킨다고 보장할 수 없으며 답변을 자동으로 검사하거나 고쳐 쓰지 않습니다. 특히 스킬은 모델이 필요하다고 판단할 때만 불러오므로, 늘 지켜야 할 핵심은 상시 규칙에 있습니다.
 
 ## 프로젝트 용어 정하기
 
