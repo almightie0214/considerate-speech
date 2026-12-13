@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "considerate-speech",
   "displayName": "배려하는 말투",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "앞 대화를 모르는 사람도 글만 읽고 이해할 수 있게 쓰도록 모델을 안내하는 스킬과 상시 규칙",
   "author": { "name": "almightie0214" },
   "homepage": "https://github.com/almightie0214/considerate-speech",
