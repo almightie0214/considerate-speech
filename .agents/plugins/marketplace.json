@@ -1,0 +1,12 @@
+{
+  "name": "considerate-speech",
+  "interface": { "displayName": "배려하는 말투" },
+  "plugins": [
+    {
+      "name": "considerate-speech",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
